@@ -31,8 +31,8 @@ refresh_token {
 POST /auth/register
 
 data: {
-    user_id: string,
-    name: string, // defaults to user_id
+    username: string,
+    name: string, // defaults to username
     password: string
 }
 
@@ -47,7 +47,7 @@ response: {
 POST /auth/login
 
 data: {
-    user_id: string,
+    username: string,
     password: string
 }
 
