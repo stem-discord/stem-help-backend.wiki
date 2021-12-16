@@ -13,7 +13,7 @@ interface User {
 
 --------------------------
 
-POST /api/v1/login
+POST /auth/login
 
 data: {
     email: string,
@@ -28,7 +28,7 @@ response: {
 
 --------------------------
 
-POST /api/v1/register
+POST /auth/register
 
 data: {
     name: string,
@@ -44,7 +44,7 @@ response: {
 
 --------------------------
 
-POST /api/v1/refresh
+POST /auth/refresh
 
 data: {
     refresh_token: string
