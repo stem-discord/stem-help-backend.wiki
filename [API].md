@@ -6,9 +6,24 @@ Idk someone clean this up later
 ```
 interface User {
     name: string,
-    email: string,
-    password: string // bcrypt hash
+    username: string,
+    hash: string, // private
+    salt: string, // private
+    ranks: [string],
+    groups: [string]
     ...
+}
+
+access_token {
+  sub: string, //userid,
+  type: "REFRESH",
+  ranks: [string],
+  groups: [string],
+}
+
+refresh_token {
+  sub: string, //userid
+  type: "REFRESH",
 }
 
 --------------------------
@@ -16,8 +31,8 @@ interface User {
 POST /auth/register
 
 data: {
-    name: string,
-    email: string,
+    user_id: string,
+    name: string, // defaults to user_id
     password: string
 }
 
@@ -32,7 +47,7 @@ response: {
 POST /auth/login
 
 data: {
-    email: string,
+    user_id: string,
     password: string
 }
 
