@@ -13,9 +13,10 @@ interface User {
 
 --------------------------
 
-POST /auth/login
+POST /auth/register
 
 data: {
+    name: string,
     email: string,
     password: string
 }
@@ -28,10 +29,9 @@ response: {
 
 --------------------------
 
-POST /auth/register
+POST /auth/login
 
 data: {
-    name: string,
     email: string,
     password: string
 }
